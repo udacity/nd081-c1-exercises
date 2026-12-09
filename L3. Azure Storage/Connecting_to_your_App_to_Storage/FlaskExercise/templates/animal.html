@@ -14,8 +14,8 @@
     <h2>{{ animal.name }}</h2>
     <form action="" method="post" enctype="multipart/form-data">
       {{ form.csrf_token }}
-      {% if form.image_path.data %}
-        <p><img src="{{ imageSource + form.image_path.data }}" width="250" height="250" /></p>
+      {% if form.image_path.object_data %}
+        <p><img src="{{ imageSource + form.image_path.object_data }}" width="250" height="250" /></p>
         <p>Edit Image</p>
       {% else %}
         <p>Add Image</p>

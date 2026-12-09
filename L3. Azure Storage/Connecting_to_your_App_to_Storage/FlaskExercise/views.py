@@ -20,7 +20,7 @@ def home():
 @app.route('/animal/<int:id>', methods=['GET', 'POST'])
 def animal(id):
     animal = models.Animal.query.get(int(id))
-    form = AnimalForm(formdata=request.form, obj=animal)
+    form = AnimalForm(obj=animal)
     if form.validate_on_submit():
         animal.save_changes(request.files['image_path'])
         return redirect('/')
